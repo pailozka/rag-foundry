@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-foundry-ingest"
+version = "0.1.0"
+description = "Offline document ingestion, per-cell spreadsheet routing, immutable bundle assembly, and atomic snapshot indexing for rag-foundry."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "rag-foundry-core",
+    "openpyxl>=3.1",
+    "pyarrow>=16.0",
+    "duckdb>=1.0",
+]
+
+[project.optional-dependencies]
+docling = ["docling>=2.0"]
+
+[project.scripts]
+rag-ingest = "rag_foundry_ingest.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_foundry_ingest"]
