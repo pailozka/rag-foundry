@@ -77,7 +77,15 @@ uv pip install --python .venv/bin/python -e packages/web -e packages/mcp
   .venv/bin/rag-mcp --transport http --host 127.0.0.1 --port 8001
   ```
 
-## 6. Verification Checklist
+## 6. Evaluation (`rag-eval`)
+
+Run retrieval metrics (`Recall@k`, `MRR`) offline or full synthesis + rubric LLM-as-judge:
+```bash
+.venv/bin/rag-eval run --corpus demo_en --golden-set demo_data/golden_set.jsonl --skip-synthesis
+.venv/bin/rag-eval judge --corpus demo_en --golden-set demo_data/golden_set.jsonl
+```
+
+## 7. Verification Checklist
 
 Before finishing any change or publishing a derived project:
 1. Run lint: `.venv/bin/ruff check packages tests`

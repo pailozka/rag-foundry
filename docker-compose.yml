@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./index_store:/data/index_store:ro
+      - ./corpora:/app/corpora:ro
+
+  mcp:
+    build: .
+    profiles:
+      - mcp
+    env_file:
+      - .env
+    command: ["rag-mcp", "--transport", "http", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./index_store:/data/index_store:ro
+      - ./corpora:/app/corpora:ro
