@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rag-foundry</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">RF</span>
+      <div>
+        <h1>rag-foundry</h1>
+        <p class="subtitle">Hybrid Retrieval &amp; Verified Synthesis</p>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <label class="corpus-picker">
+        <span>Corpus</span>
+        <select id="corpus-select">
+          {% for name in corpora %}
+          <option value="{{ name }}">{{ name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <span id="health-badge" class="badge badge-neutral">checking…</span>
+      <button id="theme-toggle" type="button" class="btn-ghost" aria-label="Toggle theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="query-card">
+      <form id="query-form">
+        <div class="input-row">
+          <input
+            id="query-input"
+            type="text"
+            placeholder="Ask a technical question or search fault codes (e.g. ERR-402, 0xB4)…"
+            autocomplete="off"
+            required
+          />
+          <button id="submit-btn" type="submit" class="btn-primary">Ask</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="mode-switch" role="group" aria-label="Query mode">
+            <button type="button" class="mode-btn active" data-mode="chat">Verified Chat</button>
+            <button type="button" class="mode-btn" data-mode="search">Raw Search</button>
+          </div>
+
+          <div id="bucket-filters" class="bucket-list"></div>
+
+          <label class="inline-ctrl">
+            <span>top_k</span>
+            <input id="top-k-input" type="number" min="1" max="50" value="10" />
+          </label>
+          <label class="inline-ctrl">
+            <input id="rerank-toggle" type="checkbox" />
+            <span>Rerank</span>
+          </label>
+          <label class="inline-ctrl" id="verify-wrap">
+            <input id="verify-toggle" type="checkbox" checked />
+            <span>Verify claims</span>
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <section id="phase-bar" class="phase-bar hidden">
+      <span id="phase-text">Idle</span>
+    </section>
+
+    <section id="draft-banner" class="alert alert-warning hidden">
+      <strong>Draft source used:</strong> At least one retrieved passage comes from an unapproved draft document.
+    </section>
+
+    <section id="degraded-banner" class="alert alert-danger hidden">
+      <strong>Degraded mode:</strong> LLM synthesis was unavailable; showing raw retrieved evidence.
+    </section>
+
+    <section id="answer-card" class="result-card hidden">
+      <div class="answer-header">
+        <h2>Answer</h2>
+        <span id="confidence-pill" class="badge">medium</span>
+      </div>
+      <p id="confidence-reason" class="muted"></p>
+      <div id="answer-body" class="answer-body"></div>
+
+      <div id="gaps-box" class="callout hidden">
+        <h3>Gaps &amp; Verification Notes</h3>
+        <ul id="gaps-list"></ul>
+      </div>
+
+      <div id="citations-box" class="citations-box hidden">
+        <h3>Citations</h3>
+        <ul id="citations-list"></ul>
+      </div>
+
+      <div id="next-q-box" class="next-q hidden">
+        <span>Suggested follow-up:</span>
+        <button id="next-q-btn" type="button" class="link-btn"></button>
+      </div>
+    </section>
+
+    <section id="sources-card" class="result-card hidden">
+      <details open>
+        <summary>Retrieved Passages (<span id="sources-count">0</span>)</summary>
+        <div id="sources-list" class="sources-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

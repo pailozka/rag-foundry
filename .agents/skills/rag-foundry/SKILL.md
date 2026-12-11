@@ -55,7 +55,29 @@ To add domain-specific cell detection (for example, `bio_sequence` or chemical S
 1. Write a `CellClassifier` function `(value: str) -> str | None` returning a category label or `None`.
 2. Register it with `rag_foundry_ingest.register_classifier("my_rule", fn)` or pass `--classifier my_rule` to `rag-ingest convert` / `rag-ingest run`.
 
-## 5. Verification Checklist
+## 5. Serving (Web UI & MCP)
+
+Install the serving packages alongside `core` (and `ingest` for MCP `query_sheet`):
+```bash
+uv pip install --python .venv/bin/python -e packages/web -e packages/mcp
+```
+
+- **Web UI + SSE API**:
+  ```bash
+  .venv/bin/rag-web --host 127.0.0.1 --port 8000
+  # or: .venv/bin/uvicorn rag_foundry_web.app:app --reload
+  ```
+  Exposes `/`, `/health`, `/api/corpora`, `/api/search`, `/api/chat`, and `/api/chat/stream`.
+- **MCP Server (`search_docs`, `ask_docs`, `list_sheets`, `query_sheet`)**:
+  ```bash
+  # Local stdio (Claude Desktop / IDE MCP clients)
+  .venv/bin/rag-mcp --transport stdio
+
+  # Streamable HTTP (agent gateways / VPS deployments)
+  .venv/bin/rag-mcp --transport http --host 127.0.0.1 --port 8001
+  ```
+
+## 6. Verification Checklist
 
 Before finishing any change or publishing a derived project:
 1. Run lint: `.venv/bin/ruff check packages tests`
