@@ -1,0 +1,33 @@
+corpus:
+  name: demo_en
+  language: en
+  buckets:
+    - reports
+    - guides
+  metadata_fields:
+    - doc_id
+    - version_id
+    - bucket
+    - heading_path
+    - is_draft
+    - content_date
+  retrieval:
+    top_k: 10
+    rrf_k: 60
+    max_per_doc: 3
+    near_dup_threshold: 0.95
+    exact_token_boost: 0.05
+    exact_token_patterns:
+      - '\b(?:ERR|FAULT)-[0-9A-F]{3,6}\b'
+      - '\b0x[0-9A-Fa-f]{2,6}\b'
+  verification:
+    enabled: true
+    hard_token_patterns:
+      - '\b\d+(?:\.\d+)?\s*(?:°C|%|ms|s|kHz|MHz|kPa|bar|mL|mg|nM|uM|µM|mM|kDa)\b'
+      - '\b(?:ERR|FAULT)-[0-9A-F]{3,6}\b'
+      - '\b0x[0-9A-Fa-f]{2,6}\b'
+      - '\b\d+(?:\.\d+)?\b'
+  multilingual:
+    cross_lingual_translation: false
+  prompts:
+    synthesis: synthesis_en.md

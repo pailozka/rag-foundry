@@ -1,0 +1,5 @@
+doc_path,is_draft,approved_by,approved_at
+reports/2026/helios_s400_thermal_report.md,0,qa-lead,2026-03-16T10:00:00Z
+reports/2026/helios_s400_draft_calibration.md,1,,
+guides/helios_fault_codes_en.md,0,service-eng,2026-04-01T08:30:00Z
+guides/helios_kalibrace_cs.md,0,service-eng,2026-04-05T12:00:00Z
